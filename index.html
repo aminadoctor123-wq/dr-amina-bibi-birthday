@@ -3,168 +3,186 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dr. Amna Bibi | Birthday Mystery</title>
+<title>Dr. Amna Bibi's Birthday Mystery</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ font-family:Georgia,serif;
+ background:linear-gradient(135deg,#ffd9ec,#e8d8ff,#ffe9ef);
+ color:#78375f;text-align:center;
 }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Georgia, serif;
-  background: linear-gradient(135deg, #ffe0f0, #e8d9ff, #ffd9e8);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: hidden;
-  color: #71345e;
+.screen{
+ display:none;min-height:100vh;
+ padding:35px 18px;
+ align-items:center;justify-content:center;
+ flex-direction:column;
 }
-
-.card {
-  width: 90%;
-  max-width: 480px;
-  background: rgba(255,255,255,0.85);
-  padding: 35px 24px;
-  border-radius: 28px;
-  text-align: center;
-  box-shadow: 0 10px 40px #a76b9c55;
-  position: relative;
-  z-index: 2;
+.screen.active{display:flex}
+.card{
+ width:100%;max-width:520px;
+ background:#ffffffdd;padding:28px 22px;
+ border-radius:28px;
+ box-shadow:0 10px 35px #a76b9c44;
 }
-
-.crown {
-  font-size: 55px;
+h1{color:#bb4c8d;font-size:32px}
+h2{color:#a34c86}
+p{line-height:1.7}
+button{
+ border:0;border-radius:30px;padding:14px 24px;
+ margin:10px;background:linear-gradient(90deg,#e77ab5,#9878df);
+ color:white;font-size:16px;cursor:pointer;
 }
-
-h1 {
-  color: #b34482;
-  font-size: 30px;
+input{
+ width:100%;padding:14px;border:2px solid #e8a8d0;
+ border-radius:14px;text-align:center;font-size:17px;
 }
-
-p {
-  line-height: 1.7;
+.hint{background:#fff0f8;padding:14px;border-radius:15px}
+.photos{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
 }
-
-input {
-  width: 100%;
-  padding: 14px;
-  border: 2px solid #e8a8d0;
-  border-radius: 14px;
-  text-align: center;
-  font-size: 17px;
-  margin: 12px 0;
-  outline: none;
+.photos img{
+ width:100%;height:160px;object-fit:cover;
+ border-radius:15px;
 }
-
-button {
-  border: none;
-  padding: 14px 25px;
-  border-radius: 30px;
-  background: linear-gradient(90deg, #e77ab5, #9c78df);
-  color: white;
-  font-size: 16px;
-  cursor: pointer;
+.placeholder{
+ background:#ffe6f2;border:2px dashed #d98ab8;
+ border-radius:15px;padding:35px 8px;
 }
-
-button:hover {
-  transform: scale(1.05);
+.big{font-size:65px}
+.option{
+ display:block;width:100%;margin:10px 0;
+ background:#f8e5f2;color:#8b4770;
 }
-
-.hint {
-  background: #fff0f8;
-  padding: 14px;
-  border-radius: 15px;
-  font-size: 14px;
-}
-
-#message {
-  font-weight: bold;
-  margin-top: 15px;
-}
-
-.heart {
-  position: fixed;
-  bottom: -30px;
-  animation: floatUp 7s linear infinite;
-  opacity: 0.7;
-  pointer-events: none;
-}
-
-@keyframes floatUp {
-  to {
-    transform: translateY(-110vh) rotate(360deg);
-    opacity: 0;
-  }
-}
+#feedback{font-weight:bold;min-height:25px}
 </style>
 </head>
 
 <body>
 
-<div class="card" id="welcome">
-  <div class="crown">👑</div>
-
+<!-- SCREEN 1 -->
+<section class="screen active" id="one">
+ <div class="card">
+  <div class="big">👑</div>
   <h1>Dr. Amna Bibi</h1>
-
-  <h2>Something Special Awaits You! 💗</h2>
-
-  <p>
-    Dear Doctor Sahiba,<br>
-    A secret birthday mission has been created just for you!
-  </p>
-
+  <h2>A Secret Birthday Mission!</h2>
+  <p>Doctor Sahiba, a mysterious surprise is waiting for you! 💗</p>
   <div class="hint">
-    🔐 <b>SECRET PASSWORD HINT</b><br><br>
-    You're no longer Level 22... 😂<br>
-    Your new level has arrived!<br>
-    Add the word <b>Level</b> before your new age.
+   🔐 <b>SECRET PASSWORD HINT</b><br><br>
+   You're no longer Level 22... 😂<br>
+   Add the word <b>Level</b> before your new age!
   </div>
+  <p>Enter your secret code:</p>
+  <input id="password" type="password" placeholder="Your secret code">
+  <button onclick="unlock()">UNLOCK SURPRISE ✨</button>
+  <p id="error"></p>
+ </div>
+</section>
 
-  <p>Enter your secret code below:</p>
+<!-- SCREEN 2 -->
+<section class="screen" id="two">
+ <div class="card">
+  <div class="big">🎉</div>
+  <h1>MISSION UNLOCKED!</h1>
+  <h2>Happy 23rd Birthday!</h2>
+  <p>Congratulations Doctor Sahiba! 😂</p>
+  <p>You have officially entered Level 23.</p>
+  <p>Ready to explore your birthday surprises?</p>
+  <button onclick="show('three')">LET'S GO →</button>
+ </div>
+</section>
 
-  <input
-    type="password"
-    id="password"
-    placeholder="Enter secret code..."
-  >
+<!-- SCREEN 3 -->
+<section class="screen" id="three">
+ <div class="card">
+  <div class="big">📸</div>
+  <h1>Memory Lane</h1>
+  <p>A few moments, a million memories! 💕</p>
+  <div class="photos">
+   <div class="placeholder">🌸<br>Add her photo 1</div>
+   <div class="placeholder">💗<br>Add her photo 2</div>
+   <div class="placeholder">✨<br>Add her photo 3</div>
+   <div class="placeholder">🎀<br>Add her photo 4</div>
+  </div>
+  <p>Every picture has a story!</p>
+  <button onclick="show('four')">NEXT SURPRISE →</button>
+ </div>
+</section>
 
-  <button onclick="unlock()">UNLOCK MY SURPRISE ✨</button>
+<!-- SCREEN 4 -->
+<section class="screen" id="four">
+ <div class="card">
+  <div class="big">😂</div>
+  <h1>Doctor Sahiba Quiz!</h1>
+  <p>What is your current birthday level?</p>
+  <button class="option" onclick="answer(false)">Level 20</button>
+  <button class="option" onclick="answer(true)">Level 23 😎</button>
+  <button class="option" onclick="answer(false)">Forever 18 😂</button>
+  <p id="feedback"></p>
+  <button onclick="show('five')">CONTINUE →</button>
+ </div>
+</section>
 
-  <div id="message"></div>
-</div>
+<!-- SCREEN 5 -->
+<section class="screen" id="five">
+ <div class="card">
+  <div class="big" onclick="openGift()">🎁</div>
+  <h1>A Little Gift For You!</h1>
+  <p>Doctor Sahiba, tap the gift box to open your surprise!</p>
+  <button onclick="openGift()">OPEN YOUR GIFT 🎀</button>
+  <p id="giftMessage"></p>
+  <button onclick="show('six')">FINAL SURPRISE →</button>
+ </div>
+</section>
+
+<!-- SCREEN 6 -->
+<section class="screen" id="six">
+ <div class="card">
+  <div class="big">🎂💗🎉</div>
+  <h1>HAPPY BIRTHDAY!</h1>
+  <h2>Dear Dr. Amna Bibi</h2>
+  <p>
+   May your life always be filled with happiness,
+   success, peace and countless beautiful moments.
+  </p>
+  <h2>Keep shining, Doctor Sahiba! 👑</h2>
+  <p>With lots of love,<br><b>Noor ❤️</b></p>
+  <button onclick="show('one')">REPLAY THE MISSION ↻</button>
+ </div>
+</section>
 
 <script>
-function unlock() {
-  const code = document.getElementById("password").value;
-
-  if (code.toLowerCase() === "level23") {
-    document.getElementById("welcome").innerHTML = `
-      <div class="crown">🎉👑🎂</div>
-      <h1>MISSION UNLOCKED!</h1>
-      <h2>Happy 23rd Birthday!</h2>
-      <p>Doctor Sahiba, you did it! 😂💗</p>
-      <p>Your birthday surprises are waiting...</p>
-      <button onclick="alert('The next surprise is coming soon! 💕')">
-        CONTINUE →
-      </button>
-    `;
-  } else {
-    document.getElementById("message").innerText =
-      "Oops Doctor Sahiba! 😂 Try again!";
-  }
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>{
+  s.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);
 }
 
-for (let i = 0; i < 18; i++) {
-  const heart = document.createElement("div");
-  heart.className = "heart";
-  heart.innerText = ["💗","💕","✨","🌸"][i % 4];
-  heart.style.left = Math.random() * 100 + "vw";
-  heart.style.animationDelay = Math.random() * 7 + "s";
-  document.body.appendChild(heart);
+function unlock(){
+ let value=document.getElementById('password').value;
+ if(value.toLowerCase()==='level23'){
+  show('two');
+ }else{
+  document.getElementById('error').innerText=
+  "Oops Doctor Sahiba! 😂 Try again!";
+ }
+}
+
+function answer(correct){
+ document.getElementById('feedback').innerText=
+ correct ? "Correct! Level 23 unlocked! 😂🎉" :
+ "Wrong answer! Doctor Sahiba, try again! 😂";
+}
+
+function openGift(){
+ document.getElementById('giftMessage').innerHTML=
+ "🎉 Surprise! You are loved more than words can say! 💗";
 }
 </script>
 
 </body>
 </html>
+
