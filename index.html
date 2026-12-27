@@ -3,183 +3,329 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dr. Amna Bibi's Birthday Mystery</title>
+<title>Dr. Amna Bibi | Level 23</title>
 
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;min-height:100vh;
+ margin:0;
+ background:#090909;
+ color:#f5e5b5;
  font-family:Georgia,serif;
- background:linear-gradient(135deg,#ffd9ec,#e8d8ff,#ffe9ef);
- color:#78375f;text-align:center;
+ text-align:center;
+ min-height:100vh;
 }
+
 .screen{
- display:none;min-height:100vh;
+ display:none;
+ min-height:100vh;
  padding:35px 18px;
- align-items:center;justify-content:center;
+ align-items:center;
+ justify-content:center;
  flex-direction:column;
+ position:relative;
+ overflow:hidden;
 }
+
 .screen.active{display:flex}
+
 .card{
- width:100%;max-width:520px;
- background:#ffffffdd;padding:28px 22px;
- border-radius:28px;
- box-shadow:0 10px 35px #a76b9c44;
+ width:100%;
+ max-width:540px;
+ padding:30px 22px;
+ background:linear-gradient(145deg,#191919,#080808);
+ border:1px solid #b99745;
+ border-radius:22px;
+ box-shadow:0 0 35px #b9974530;
+ position:relative;
+ z-index:2;
 }
-h1{color:#bb4c8d;font-size:32px}
-h2{color:#a34c86}
-p{line-height:1.7}
-button{
- border:0;border-radius:30px;padding:14px 24px;
- margin:10px;background:linear-gradient(90deg,#e77ab5,#9878df);
- color:white;font-size:16px;cursor:pointer;
+
+h1{
+ color:#e6c46c;
+ font-size:32px;
+ letter-spacing:2px;
 }
+
+h2{color:#f4d98b}
+
+p{
+ color:#e8dfc8;
+ line-height:1.8;
+}
+
+.gold{color:#e6c46c}
+
+.crown{
+ font-size:65px;
+ margin-bottom:8px;
+}
+
 input{
- width:100%;padding:14px;border:2px solid #e8a8d0;
- border-radius:14px;text-align:center;font-size:17px;
+ width:100%;
+ padding:15px;
+ margin:14px 0;
+ background:#111;
+ border:1px solid #c9a64d;
+ border-radius:10px;
+ color:#fff;
+ font-size:17px;
+ text-align:center;
 }
-.hint{background:#fff0f8;padding:14px;border-radius:15px}
-.photos{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
+
+button{
+ background:linear-gradient(135deg,#f3d78b,#a77b25);
+ color:#100d07;
+ border:0;
+ border-radius:30px;
+ padding:14px 24px;
+ margin:10px 5px;
+ font-weight:bold;
+ font-size:15px;
+ cursor:pointer;
 }
-.photos img{
- width:100%;height:160px;object-fit:cover;
- border-radius:15px;
+
+button:hover{transform:scale(1.04)}
+
+.hint{
+ border:1px dashed #b99745;
+ padding:16px;
+ border-radius:12px;
+ margin:18px 0;
+ color:#f1dfad;
+ line-height:1.8;
 }
-.placeholder{
- background:#ffe6f2;border:2px dashed #d98ab8;
- border-radius:15px;padding:35px 8px;
+
+.gallery{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin:20px 0;
 }
-.big{font-size:65px}
+
+.photo{
+ min-height:145px;
+ border:1px solid #b99745;
+ border-radius:12px;
+ background:linear-gradient(145deg,#302713,#101010);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ color:#e6c46c;
+ padding:12px;
+}
+
+.photo span{font-size:35px}
+
 .option{
- display:block;width:100%;margin:10px 0;
- background:#f8e5f2;color:#8b4770;
+ display:block;
+ width:100%;
+ background:#211b10;
+ color:#f5dfa0;
+ border:1px solid #b99745;
 }
-#feedback{font-weight:bold;min-height:25px}
+
+#feedback,#error{
+ min-height:28px;
+ color:#e6c46c;
+}
+
+.gift{
+ font-size:100px;
+ cursor:pointer;
+ animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+ 50%{transform:translateY(-12px)}
+}
+
+.sparkle{
+ position:fixed;
+ top:-30px;
+ color:#e6c46c;
+ font-size:20px;
+ animation:fall 6s linear infinite;
+ pointer-events:none;
+ z-index:5;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+
+.signature{
+ color:#e6c46c;
+ font-size:23px;
+ font-style:italic;
+}
+
+.small{font-size:13px;color:#bcae8c}
 </style>
 </head>
 
 <body>
 
-<!-- SCREEN 1 -->
+<!-- PAGE 1: PASSWORD -->
 <section class="screen active" id="one">
  <div class="card">
-  <div class="big">👑</div>
-  <h1>Dr. Amna Bibi</h1>
-  <h2>A Secret Birthday Mission!</h2>
-  <p>Doctor Sahiba, a mysterious surprise is waiting for you! 💗</p>
+  <div class="crown">👑</div>
+  <p class="gold">A ROYAL BIRTHDAY EXPERIENCE</p>
+  <h1>DR. AMNA BIBI</h1>
+  <h2>The Level 23 Mystery</h2>
+
+  <p>A special mission has been created exclusively for you.</p>
+
   <div class="hint">
-   🔐 <b>SECRET PASSWORD HINT</b><br><br>
-   You're no longer Level 22... 😂<br>
-   Add the word <b>Level</b> before your new age!
+   🔐 YOUR SECRET PASSWORD HINT<br><br>
+   Doctor Sahiba! You're no longer Level 22... 😂<br>
+   Your new age has arrived!<br>
+   Add <b>Level</b> before your new age.
   </div>
-  <p>Enter your secret code:</p>
-  <input id="password" type="password" placeholder="Your secret code">
-  <button onclick="unlock()">UNLOCK SURPRISE ✨</button>
-  <p id="error"></p>
+
+  <input id="password" type="password"
+  placeholder="Enter your secret code">
+
+  <button onclick="unlock()">UNLOCK THE MYSTERY ✨</button>
+  <div id="error"></div>
+  <p class="small">Only the birthday queen can enter!</p>
  </div>
 </section>
 
-<!-- SCREEN 2 -->
+<!-- PAGE 2: WELCOME -->
 <section class="screen" id="two">
  <div class="card">
-  <div class="big">🎉</div>
-  <h1>MISSION UNLOCKED!</h1>
-  <h2>Happy 23rd Birthday!</h2>
-  <p>Congratulations Doctor Sahiba! 😂</p>
-  <p>You have officially entered Level 23.</p>
-  <p>Ready to explore your birthday surprises?</p>
-  <button onclick="show('three')">LET'S GO →</button>
+  <div class="crown">👑</div>
+  <p class="gold">ACCESS GRANTED</p>
+  <h1>LEVEL 23 UNLOCKED!</h1>
+  <h2>Happy Birthday, Doctor Sahiba!</h2>
+  <p>You have successfully entered a brand-new level of life. 😂</p>
+  <p>Are you ready for your royal birthday adventure?</p>
+  <button onclick="showPage('three')">LET'S BEGIN →</button>
  </div>
 </section>
 
-<!-- SCREEN 3 -->
+<!-- PAGE 3: MEMORIES -->
 <section class="screen" id="three">
  <div class="card">
-  <div class="big">📸</div>
-  <h1>Memory Lane</h1>
-  <p>A few moments, a million memories! 💕</p>
-  <div class="photos">
-   <div class="placeholder">🌸<br>Add her photo 1</div>
-   <div class="placeholder">💗<br>Add her photo 2</div>
-   <div class="placeholder">✨<br>Add her photo 3</div>
-   <div class="placeholder">🎀<br>Add her photo 4</div>
+  <div class="crown">📸</div>
+  <h1>MEMORY LANE</h1>
+  <p>Beautiful moments deserve a special place.</p>
+
+  <div class="gallery">
+   <div class="photo"><span>🌟</span>Memory One</div>
+   <div class="photo"><span>💛</span>Memory Two</div>
+   <div class="photo"><span>✨</span>Memory Three</div>
+   <div class="photo"><span>👑</span>Memory Four</div>
   </div>
-  <p>Every picture has a story!</p>
-  <button onclick="show('four')">NEXT SURPRISE →</button>
+
+  <p class="small">Our photo collection will be added here!</p>
+  <button onclick="showPage('four')">NEXT SURPRISE →</button>
  </div>
 </section>
 
-<!-- SCREEN 4 -->
+<!-- PAGE 4: QUIZ -->
 <section class="screen" id="four">
  <div class="card">
-  <div class="big">😂</div>
-  <h1>Doctor Sahiba Quiz!</h1>
+  <div class="crown">😂</div>
+  <h1>THE DOCTOR QUIZ</h1>
+  <h2>Question No. 1</h2>
   <p>What is your current birthday level?</p>
-  <button class="option" onclick="answer(false)">Level 20</button>
-  <button class="option" onclick="answer(true)">Level 23 😎</button>
-  <button class="option" onclick="answer(false)">Forever 18 😂</button>
+
+  <button class="option" onclick="quiz(false)">Level 18</button>
+  <button class="option" onclick="quiz(true)">Level 23 👑</button>
+  <button class="option" onclick="quiz(false)">Forever 21 😂</button>
+
   <p id="feedback"></p>
-  <button onclick="show('five')">CONTINUE →</button>
+  <button onclick="showPage('five')">NEXT →</button>
  </div>
 </section>
 
-<!-- SCREEN 5 -->
+<!-- PAGE 5: GIFT -->
 <section class="screen" id="five">
  <div class="card">
-  <div class="big" onclick="openGift()">🎁</div>
-  <h1>A Little Gift For You!</h1>
-  <p>Doctor Sahiba, tap the gift box to open your surprise!</p>
-  <button onclick="openGift()">OPEN YOUR GIFT 🎀</button>
-  <p id="giftMessage"></p>
-  <button onclick="show('six')">FINAL SURPRISE →</button>
+  <p class="gold">A LITTLE SURPRISE FOR YOU</p>
+  <h1>YOUR ROYAL GIFT</h1>
+
+  <div class="gift" onclick="openGift()">🎁</div>
+
+  <p>Doctor Sahiba, tap your gift to open it!</p>
+  <div id="giftMessage"></div>
+
+  <button onclick="showPage('six')">FINAL SURPRISE →</button>
  </div>
 </section>
 
-<!-- SCREEN 6 -->
+<!-- PAGE 6: FINAL -->
 <section class="screen" id="six">
  <div class="card">
-  <div class="big">🎂💗🎉</div>
-  <h1>HAPPY BIRTHDAY!</h1>
+  <div class="crown">🎂</div>
+  <p class="gold">THE GRAND CELEBRATION</p>
+  <h1>HAPPY 23RD BIRTHDAY!</h1>
   <h2>Dear Dr. Amna Bibi</h2>
+
   <p>
-   May your life always be filled with happiness,
-   success, peace and countless beautiful moments.
+   May your life be filled with happiness,
+   success, good health and beautiful memories.
+   May every new chapter bring you countless reasons to smile.
   </p>
-  <h2>Keep shining, Doctor Sahiba! 👑</h2>
-  <p>With lots of love,<br><b>Noor ❤️</b></p>
-  <button onclick="show('one')">REPLAY THE MISSION ↻</button>
+
+  <h2>Keep shining, Doctor Sahiba! ✨</h2>
+  <p class="signature">With Love, Noori ❤️</p>
+
+  <button onclick="celebrate()">CELEBRATE AGAIN 🎉</button>
  </div>
 </section>
 
 <script>
-function show(id){
- document.querySelectorAll('.screen').forEach(s=>{
-  s.classList.remove('active');
+function showPage(id){
+ document.querySelectorAll('.screen').forEach(function(page){
+  page.classList.remove('active');
  });
  document.getElementById(id).classList.add('active');
  window.scrollTo(0,0);
 }
 
 function unlock(){
- let value=document.getElementById('password').value;
+ const value=document.getElementById('password').value.trim();
+
  if(value.toLowerCase()==='level23'){
-  show('two');
+  showPage('two');
  }else{
   document.getElementById('error').innerText=
   "Oops Doctor Sahiba! 😂 Try again!";
  }
 }
 
-function answer(correct){
- document.getElementById('feedback').innerText=
- correct ? "Correct! Level 23 unlocked! 😂🎉" :
- "Wrong answer! Doctor Sahiba, try again! 😂";
+function quiz(correct){
+ const feedback=document.getElementById('feedback');
+
+ if(correct){
+  feedback.innerText="Correct! Level 23 Queen! 👑🎉";
+ }else{
+  feedback.innerText="Wrong answer! Doctor Sahiba, try again! 😂";
+ }
 }
 
 function openGift(){
  document.getElementById('giftMessage').innerHTML=
- "🎉 Surprise! You are loved more than words can say! 💗";
+ "<h2>🎉 SURPRISE! 🎉</h2><p>You are precious, special and loved. May all your dreams come true! 💛</p>";
+}
+
+function celebrate(){
+ for(let i=0;i<45;i++){
+  let item=document.createElement('div');
+  item.className='sparkle';
+  item.innerText=['✦','✨','⭐','💛'][i%4];
+  item.style.left=Math.random()*100+'vw';
+  item.style.animationDelay=Math.random()*3+'s';
+  document.body.appendChild(item);
+
+  setTimeout(function(){item.remove()},7000);
+ }
+ showPage('six');
 }
 </script>
 
